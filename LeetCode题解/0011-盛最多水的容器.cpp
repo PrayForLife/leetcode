@@ -13,3 +13,17 @@
 我们应该移动矮的去搜索
 此时计算一个值后就可以排除掉一排或者一列搜索空间，维度会降到 n 级别
 */
+class Solution {
+public:
+    int maxArea(vector<int>& height) {
+        int i = 0, j = height.size() - 1; // 两个指向首尾元素的指针
+        int ans = 0; // 历史最大值
+        while (i < j){
+            int cur_v = (j - i) * min(height[i], height[j]);
+            if(cur_v > ans) ans = cur_v;
+            if(height[i] < height[j]) i++;
+            else j--;
+        }
+        return ans;
+    }
+};
